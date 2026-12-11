@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Second Chance Crafts - Fair Trade Store</title>
+  <style>
+/* ===== Basic reset ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #faf6f0;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* ===== Navbar ===== */
+header {
+  background-color: #5d4037;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 15px 30px;
+  position: sticky;
+  top: 0;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+nav ul li {
+  margin-left: 18px;
+}
+
+nav ul li a {
+  color: white;
+  text-decoration: none;
+}
+
+nav ul li a:hover {
+  color: #ffcc80;
+}
+
+/* ===== Sections ===== */
+section {
+  padding: 50px 30px;
+  text-align: center;
+}
+
+section h2 {
+  margin-bottom: 20px;
+  color: #5d4037;
+}
+
+/* ===== Home ===== */
+#home {
+  background-color: #8d6e63;
+  color: white;
+  padding: 90px 30px;
+}
+
+#home h1 {
+  font-size: 38px;
+  margin-bottom: 15px;
+}
+
+#home p {
+  max-width: 600px;
+  margin: 0 auto 25px auto;
+  font-size: 18px;
+}
+
+/* ===== Buttons ===== */
+.btn {
+  background-color: #ffb74d;
+  color: black;
+  padding: 10px 25px;
+  border: none;
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background-color: #ffa726;
+}
+
+/* ===== Story card ===== */
+#story {
+  background-color: white;
+}
+
+.story-card {
+  max-width: 650px;
+  margin: 0 auto;
+  background-color: #efebe9;
+  padding: 25px;
+  border-radius: 8px;
+  text-align: left;
+}
+
+.story-card h3 {
+  margin-bottom: 10px;
+}
+
+.story-card p {
+  margin-bottom: 10px;
+}
+
+.note {
+  font-size: 13px;
+  color: gray;
+}
+
+/* ===== Filter buttons ===== */
+.filters {
+  margin-bottom: 25px;
+}
+
+.filter-btn {
+  background-color: white;
+  border: 2px solid #5d4037;
+  color: #5d4037;
+  padding: 8px 15px;
+  margin: 4px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background-color: #5d4037;
+  color: white;
+}
+
+/* ===== Cards ===== */
+.card-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.card {
+  background-color: white;
+  width: 230px;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px gray;
+}
+
+.card h3 {
+  color: #8d6e63;
+  margin-bottom: 8px;
+}
+
+.card .emoji {
+  font-size: 50px;
+}
+
+.card .price {
+  font-weight: bold;
+  margin: 8px 0;
+}
+
+.card .category {
+  font-size: 13px;
+  color: gray;
+}
+
+/* ===== Earnings section ===== */
+#earnings {
+  background-color: white;
+}
+
+#earnings .card {
+  background-color: #efebe9;
+}
+
+/* ===== Cart and forms ===== */
+.cart-box {
+  max-width: 500px;
+  margin: 0 auto;
+  background-color: white;
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px gray;
+  text-align: left;
+}
+
+.cart-box h3 {
+  margin: 15px 0 8px 0;
+}
+
+.cart-box input,
+.cart-box select,
+.cart-box textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid gray;
+  border-radius: 5px;
+  font-size: 15px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #ddd;
+  padding: 8px 0;
+}
+
+.cart-item button {
+  background-color: #e57373;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
+#gifting {
+  background-color: #efebe9;
+}
+
+/* Success and error messages */
+.success {
+  color: green;
+  margin-top: 10px;
+}
+
+.error {
+  color: red;
+  margin-top: 10px;
+}
+
+/* ===== Footer ===== */
+footer {
+  background-color: #5d4037;
+  color: white;
+  text-align: center;
+  padding: 15px;
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+  }
+
+  nav ul {
+    justify-content: center;
+    margin-top: 10px;
+  }
+
+  #home h1 {
+    font-size: 26px;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <header>
+    <h2 class="logo">Second Chance Crafts</h2>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#earnings">Where Money Goes</a></li>
+        <li><a href="#gifting">Corporate Gifting</a></li>
+        <li><a href="#cart">Cart (<span id="cart-count">0</span>)</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== HOME ===== -->
+  <section id="home">
+    <h1>Handmade Goods. Second Chances.</h1>
+    <p>Every item is made by prison inmates in vocational rehabilitation programs.
+       Your purchase supports their families and their life after release.</p>
+    <a href="#shop" class="btn">Shop Now</a>
+  </section>
+
+  <!-- ===== REHABILITATION STORY CARD ===== -->
+  <section id="story">
+    <h2>How Vocational Training Changes Lives</h2>
+    <div class="story-card">
+      <h3>Ravi's Story</h3>
+      <p>
+        Ravi learned weaving during his sentence. At first he could not make
+        a straight edge. After two years in the workshop, he now leads a small
+        team that makes our handloom rugs.
+      </p>
+      <p>
+        Skills like weaving, carpentry and baking give inmates confidence,
+        discipline and a real way to earn money. People who learn a trade
+        inside are less likely to return to crime after release. This is called
+        reducing <b>recidivism</b>.
+      </p>
+      <p class="note">(This is a sample story written for the project.)</p>
+    </div>
+  </section>
+
+  <!-- ===== SHOP ===== -->
+  <section id="shop">
+    <h2>Our Handcrafted Products</h2>
+
+    <!-- Filter buttons -->
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterProducts('All', this)">All</button>
+      <button class="filter-btn" onclick="filterProducts('Handloom Rugs', this)">Handloom Rugs</button>
+      <button class="filter-btn" onclick="filterProducts('Woodcraft Furniture', this)">Woodcraft Furniture</button>
+      <button class="filter-btn" onclick="filterProducts('Organic Bakery', this)">Organic Bakery</button>
+      <button class="filter-btn" onclick="filterProducts('Canvas Art', this)">Canvas Art</button>
+    </div>
+
+    <!-- Product cards are added here by the JavaScript below -->
+    <div class="card-container" id="product-list"></div>
+  </section>
+
+  <!-- ===== EARNINGS BREAKDOWN ===== -->
+  <section id="earnings">
+    <h2>Where Your Money Goes</h2>
+    <p>Sales proceeds are divided into three parts (sample percentages):</p>
+
+    <div class="card-container">
+      <div class="card">
+        <h3>40%</h3>
+        <p>Inmate Family Support</p>
+      </div>
+      <div class="card">
+        <h3>20%</h3>
+        <p>Victim Compensation Fund</p>
+      </div>
+      <div class="card">
+        <h3>40%</h3>
+        <p>Post-Release Savings</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CART AND CHECKOUT ===== -->
+  <section id="cart">
+    <h2>Your Shopping Cart</h2>
+    <div class="cart-box">
+      <div id="cart-items"><p>Your cart is empty.</p></div>
+      <h3>Total: &#8377;<span id="cart-total">0</span></h3>
+      <p id="cart-split"></p>
+
+      <h3>Checkout (Simulator)</h3>
+      <p class="note">No real payment is taken. This is only a demo.</p>
+      <input type="text" id="cust-name" placeholder="Your name">
+      <input type="text" id="cust-address" placeholder="Your address">
+      <button class="btn" onclick="checkout()">Place Order</button>
+      <p id="checkout-msg"></p>
+    </div>
+  </section>
+
+  <!-- ===== CORPORATE GIFTING ===== -->
+  <section id="gifting">
+    <h2>Corporate Gifting Quote Request</h2>
+    <div class="cart-box">
+      <input type="text" id="company" placeholder="Company name">
+      <input type="email" id="email" placeholder="Work email">
+      <select id="gift-type">
+        <option value="Handloom Rugs">Handloom Rugs</option>
+        <option value="Woodcraft Furniture">Woodcraft Furniture</option>
+        <option value="Organic Bakery">Organic Bakery</option>
+        <option value="Canvas Art">Canvas Art</option>
+      </select>
+      <input type="number" id="quantity" placeholder="Number of gifts (min 10)" min="10">
+      <textarea id="gift-note" placeholder="Any custom message or branding request?"></textarea>
+      <button class="btn" onclick="requestQuote()">Request Quote</button>
+      <p id="quote-msg"></p>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Second Chance Crafts | Student project (no real products or payments)</p>
+  </footer>
+
+  <script>
+// ===== Product list (an array of objects) =====
+var products = [
+  { id: 1, name: "Cotton Handloom Rug", category: "Handloom Rugs", price: 1800, emoji: "🧶" },
+  { id: 2, name: "Jute Floor Mat", category: "Handloom Rugs", price: 900, emoji: "🧶" },
+  { id: 3, name: "Wooden Study Table", category: "Woodcraft Furniture", price: 4500, emoji: "🪑" },
+  { id: 4, name: "Wooden Bookshelf", category: "Woodcraft Furniture", price: 3200, emoji: "🪵" },
+  { id: 5, name: "Organic Wheat Bread", category: "Organic Bakery", price: 80, emoji: "🍞" },
+  { id: 6, name: "Millet Cookies Box", category: "Organic Bakery", price: 250, emoji: "🍪" },
+  { id: 7, name: "Village Scene Painting", category: "Canvas Art", price: 2200, emoji: "🎨" },
+  { id: 8, name: "Peacock Canvas Art", category: "Canvas Art", price: 1500, emoji: "🖼️" }
+];
+
+// The cart is an empty array at the start
+var cart = [];
+
+// ===== Show products on the page =====
+function showProducts(category) {
+  var list = document.getElementById("product-list");
+  list.innerHTML = "";
+
+  for (var i = 0; i < products.length; i++) {
+    var p = products[i];
+
+    // Show only the products of the chosen category
+    if (category === "All" || p.category === category) {
+      list.innerHTML +=
+        '<div class="card">' +
+          '<div class="emoji">' + p.emoji + '</div>' +
+          '<h3>' + p.name + '</h3>' +
+          '<p class="category">' + p.category + '</p>' +
+          '<p class="price">&#8377;' + p.price + '</p>' +
+          '<button class="btn" onclick="addToCart(' + p.id + ')">Add to Cart</button>' +
+        '</div>';
+    }
+  }
+}
+
+// Called when a filter button is clicked
+function filterProducts(category, button) {
+  showProducts(category);
+
+  // Move the "active" look to the clicked button
+  var buttons = document.getElementsByClassName("filter-btn");
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].classList.remove("active");
+  }
+  button.classList.add("active");
+}
+
+// ===== Cart functions =====
+function addToCart(id) {
+  for (var i = 0; i < products.length; i++) {
+    if (products[i].id === id) {
+      cart.push(products[i]);
+    }
+  }
+  showCart();
+}
+
+function removeFromCart(index) {
+  cart.splice(index, 1); // remove 1 item at this position
+  showCart();
+}
+
+function showCart() {
+  var itemsDiv = document.getElementById("cart-items");
+  var total = 0;
+
+  if (cart.length === 0) {
+    itemsDiv.innerHTML = "<p>Your cart is empty.</p>";
+  } else {
+    itemsDiv.innerHTML = "";
+    for (var i = 0; i < cart.length; i++) {
+      total = total + cart[i].price;
+      itemsDiv.innerHTML +=
+        '<div class="cart-item">' +
+          '<span>' + cart[i].name + ' - &#8377;' + cart[i].price + '</span>' +
+          '<button onclick="removeFromCart(' + i + ')">Remove</button>' +
+        '</div>';
+    }
+  }
+
+  document.getElementById("cart-total").innerHTML = total;
+  document.getElementById("cart-count").innerHTML = cart.length;
+
+  // Show how this order's money will be divided (40% / 20% / 40%)
+  var split = document.getElementById("cart-split");
+  if (total > 0) {
+    split.innerHTML =
+      "Your order helps: Family Support &#8377;" + (total * 0.4) +
+      ", Victim Compensation &#8377;" + (total * 0.2) +
+      ", Post-Release Savings &#8377;" + (total * 0.4);
+  } else {
+    split.innerHTML = "";
+  }
+}
+
+// ===== Checkout simulator =====
+function checkout() {
+  var name = document.getElementById("cust-name").value;
+  var address = document.getElementById("cust-address").value;
+  var msg = document.getElementById("checkout-msg");
+
+  if (cart.length === 0) {
+    msg.className = "error";
+    msg.innerHTML = "Please add something to your cart first.";
+  } else if (name === "" || address === "") {
+    msg.className = "error";
+    msg.innerHTML = "Please enter your name and address.";
+  } else {
+    msg.className = "success";
+    msg.innerHTML = "Thank you, " + name + "! Your demo order of " +
+      cart.length + " item(s) is placed. No real payment was taken.";
+    cart = []; // empty the cart
+    showCart();
+  }
+}
+
+// ===== Corporate gifting quote request =====
+function requestQuote() {
+  var company = document.getElementById("company").value;
+  var email = document.getElementById("email").value;
+  var type = document.getElementById("gift-type").value;
+  var quantity = document.getElementById("quantity").value;
+  var msg = document.getElementById("quote-msg");
+
+  if (company === "" || email === "" || quantity === "") {
+    msg.className = "error";
+    msg.innerHTML = "Please fill in company, email and quantity.";
+  } else if (quantity < 10) {
+    msg.className = "error";
+    msg.innerHTML = "Minimum quantity for corporate gifting is 10.";
+  } else {
+    msg.className = "success";
+    msg.innerHTML = "Quote request received for " + company + ": " +
+      quantity + " x " + type + ". We will email " + email + " soon (demo only).";
+  }
+}
+
+// Show all products when the page first loads
+showProducts("All");
+
+  </script>
+</body>
+</html>
